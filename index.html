@@ -5,11 +5,25 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <style>
-    body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
-    video { width: 100%; height: 100%; object-fit: contain; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    video { width: 100%; height: 100%; }
+    #tap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; background: rgba(0,0,0,0.01); }
   </style>
 </head>
 <body>
-  <video src="video.mp4" loop playsinline webkit-playsinline onclick="this.play()"></video>
+  <div id="tap" onclick="startVideo()"></div>
+  <video id="v" src="video.mp4" controls loop preload="auto"></video>
+  <script>
+    var v = document.getElementById('v');
+    var tap = document.getElementById('tap');
+    function startVideo() {
+      v.play();
+      tap.style.display = 'none';
+    }
+    v.addEventListener('ended', function() {
+      v.currentTime = 0;
+      v.play();
+    }, false);
+  </script>
 </body>
 </html>
